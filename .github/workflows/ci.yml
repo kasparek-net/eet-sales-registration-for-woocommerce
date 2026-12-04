@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ["7.4", "8.1", "8.3", "8.4"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: openssl, dom, mbstring, iconv, curl
+          coverage: none
+      - name: Lint
+        run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
+      - name: Fetch the public playground certificates and schema
+        run: |
+          mkdir -p "$RUNNER_TEMP/eet/ca"
+          curl -fsSL -o "$RUNNER_TEMP/eet/ca.zip" https://eet.gov.cz/assets/cs/cmsmedia/pro-vyvojare/CAEET_Playground_2026_v1.zip
+          curl -fsSL -o "$RUNNER_TEMP/eet/EETXMLSchema.xsd" https://eet.gov.cz/assets/cs/cmsmedia/pro-vyvojare/EETXMLSchema.xsd
+          unzip -q "$RUNNER_TEMP/eet/ca.zip" -d "$RUNNER_TEMP/eet/ca"
+      - name: Core tests (certificate reader, signing, reply parsing)
+        run: php tests/core.php "$RUNNER_TEMP/eet/ca"
+
+  plugin-check:
+    name: Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build release folder (respects .distignore)
+        run: |
+          mkdir -p build/eet-sales-registration-for-woocommerce
+          rsync -a --exclude-from=<(sed 's#^/##' .distignore) ./ build/eet-sales-registration-for-woocommerce/
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: ./build/eet-sales-registration-for-woocommerce

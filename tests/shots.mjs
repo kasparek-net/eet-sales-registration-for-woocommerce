@@ -30,6 +30,7 @@ try {
 	await page.goto(B + '/wp-admin/admin.php?page=eetsr&tab=settings');
 	check(!(await phpErrors()), 'settings page renders without PHP errors');
 	check(await page.locator('a.button.disabled', { hasText: 'Odeslat ověřovací zprávu' }).count() === 1, 'connection check is disabled before setup');
+	check((await page.locator('#wpbody-content').innerText()).includes('Nastavení: hotovo 1 z 5'), 'setup checklist shows what is left');
 	await shot('1-nastaveni-prazdne');
 
 	// Wrong password
@@ -65,6 +66,7 @@ try {
 	await page.click('a.button:has-text("Odeslat ověřovací zprávu")');
 	await page.waitForLoadState('networkidle');
 	check(await page.locator('.notice-success', { hasText: 'Spojení funguje' }).count() === 1, 'connection check succeeds against the playground');
+	check(!(await page.locator('#wpbody-content').innerText()).includes('Nastavení: hotovo'), 'checklist disappears once everything is done');
 
 	// Order: register through the status change
 	const id = wp('eval', '$o=wc_create_order(); $p=wc_get_products(["limit"=>1])[0]; $o->add_product($p,2); $o->set_address(["first_name"=>"Jana","last_name"=>"Nováková","email"=>"kaspy.net+jana@gmail.com"],"billing"); $o->set_payment_method("cod"); $o->set_payment_method_title("Hotově při převzetí"); $o->set_currency("CZK"); $o->calculate_totals(); $o->set_status("processing"); $o->save(); echo $o->get_id();');
@@ -96,7 +98,13 @@ try {
 	const rows = await page.locator('table.wp-list-table tbody tr').count();
 	check(rows === 4, `overview lists the four records (${rows})`);
 	check(await page.locator('.notice-error', { hasText: 'nedorazila Finanční správě' }).count() === 1, 'late sale raises a warning');
+	check(/Tento měsíc: zaevidovány 3 tržby/.test(await page.locator('#wpbody-content').innerText()), 'monthly summary counts the registered sales');
 	await shot('5-prehled');
+	await page.goto(B + '/wp-admin/admin.php?page=wc-orders');
+	check(await page.locator('th.column-eetsr').first().innerText() === 'EET' && await page.locator('td.column-eetsr', { hasText: 'Čeká na odeslání' }).count() === 1
+		&& await page.locator('td.column-eetsr', { hasText: 'Zaevidováno' }).count() === 2, 'orders list has an EET column with the state of each order');
+	await shot('8-objednavky');
+	await page.goto(B + '/wp-admin/admin.php?page=eetsr');
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.screenshot({ path: `${OUT}/6-prehled-mobil.png`, fullPage: true });
 	await page.goto(B + '/wp-admin/admin.php?page=eetsr&tab=settings');
@@ -129,7 +137,7 @@ try {
 	check(errors.length === 0, 'no JavaScript errors' + (errors.length ? ': ' + errors[0] : ''));
 } finally {
 	await browser.close();
-	wp('eval', 'global $wpdb; foreach($wpdb->get_col("SELECT DISTINCT order_id FROM {$wpdb->prefix}eetsr_sales") as $id){ $o=wc_get_order($id); if($o){ foreach($o->get_refunds() as $r){$r->delete(true);} $o->delete(true);} } $wpdb->query("TRUNCATE {$wpdb->prefix}eetsr_sales"); delete_option("eetsr_settings"); delete_option("eetsr_certificate"); as_unschedule_all_actions("eetsr_retry",array(),"eetsr");');
+	wp('eval', 'global $wpdb; foreach($wpdb->get_col("SELECT DISTINCT order_id FROM {$wpdb->prefix}eetsr_sales") as $id){ $o=wc_get_order($id); if($o){ foreach($o->get_refunds() as $r){$r->delete(true);} $o->delete(true);} } $wpdb->query("TRUNCATE {$wpdb->prefix}eetsr_sales"); delete_option("eetsr_settings"); delete_option("eetsr_certificate"); delete_option("eetsr_last_test"); as_unschedule_all_actions("eetsr_retry",array(),"eetsr");');
 }
 const failed = checks.filter(([ok]) => !ok).length;
 console.log(failed ? `\n${failed} FAILED` : `\nall ${checks.length} passed`);

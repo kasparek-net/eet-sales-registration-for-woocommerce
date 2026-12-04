@@ -26,6 +26,97 @@ class EETSR_Admin {
 		add_action( 'admin_post_eetsr_csv', array( __CLASS__, 'handle_csv' ) );
 		add_action( 'admin_post_eetsr_delete_cert', array( __CLASS__, 'handle_delete_cert' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( EETSR_PLUGIN_FILE ), array( __CLASS__, 'action_links' ) );
+		add_action( 'admin_init', array( __CLASS__, 'privacy' ) );
+		foreach ( array( 'manage_edit-shop_order_columns', 'manage_woocommerce_page_wc-orders_columns' ) as $hook ) {
+			add_filter( $hook, array( __CLASS__, 'orders_column' ), 20 );
+		}
+		add_action( 'manage_shop_order_posts_custom_column', array( __CLASS__, 'orders_column_cell' ), 10, 2 );
+		add_action( 'manage_woocommerce_page_wc-orders_custom_column', array( __CLASS__, 'orders_column_cell' ), 10, 2 );
+	}
+
+	public static function privacy() {
+		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
+			return;
+		}
+		wp_add_privacy_policy_content(
+			'EET 2.0 Sales Registration for WooCommerce',
+			'<p>' . esc_html__( 'Sales paid in person are reported to the Czech Financial Administration as the law on sales registration requires. The report contains our taxpayer number, the place and time of the payment, the receipt number and the total amount. It contains no personal data of the customer.', 'eet-sales-registration-for-woocommerce' ) . '</p>'
+		);
+	}
+
+	// Orders list ---------------------------------------------------------------------------------
+
+	public static function orders_column( $columns ) {
+		if ( 'off' === EETSR_Settings::get( 'mode' ) && ! array_sum( EETSR_Store::counts() ) ) {
+			return $columns;
+		}
+		$out = array();
+		foreach ( $columns as $key => $label ) {
+			$out[ $key ] = $label;
+			if ( 'order_status' === $key ) {
+				$out['eetsr'] = __( 'EET', 'eet-sales-registration-for-woocommerce' );
+			}
+		}
+		return isset( $out['eetsr'] ) ? $out : $columns + array( 'eetsr' => __( 'EET', 'eet-sales-registration-for-woocommerce' ) );
+	}
+
+	public static function orders_column_cell( $column, $order ) {
+		if ( 'eetsr' !== $column ) {
+			return;
+		}
+		static $cache = array();
+		$id = $order instanceof WC_Order ? $order->get_id() : (int) $order;
+		if ( ! isset( $cache[ $id ] ) ) {
+			$cache += EETSR_Store::for_orders( array( $id ) );
+		}
+		$worst = '';
+		$rank  = array( EETSR_Store::VERIFIED => 1, EETSR_Store::SENT => 2, EETSR_Store::PENDING => 3, EETSR_Store::FAILED => 4 );
+		foreach ( $cache[ $id ] as $row ) {
+			if ( '' === $worst || $rank[ $row->status ] > $rank[ $worst ] ) {
+				$worst = $row->status;
+			}
+		}
+		if ( '' === $worst ) {
+			echo '<span aria-hidden="true" style="color:#a7aaad">–</span>';
+			return;
+		}
+		$colors = array( EETSR_Store::SENT => '#00a32a', EETSR_Store::PENDING => '#dba617', EETSR_Store::FAILED => '#d63638', EETSR_Store::VERIFIED => '#72aee6' );
+		printf( '<span style="white-space:nowrap"><span aria-hidden="true" style="display:inline-block;width:8px;height:8px;border-radius:50%%;background:%s;margin-right:6px"></span>%s</span>', esc_attr( $colors[ $worst ] ), esc_html( self::statuses()[ $worst ] ) );
+	}
+
+	/** Steps of the setup with their state, in the order the merchant does them. */
+	public static function checklist() {
+		$s    = EETSR_Settings::all();
+		$cert = EETSR_Settings::certificate();
+		return array(
+			array( (bool) $cert && $cert['valid_to'] > time() && '' !== EETSR_Settings::private_key(), __( 'Certificate uploaded', 'eet-sales-registration-for-woocommerce' ) ),
+			array( '' !== $s['unit'], __( 'Registration unit number filled in', 'eet-sales-registration-for-woocommerce' ) ),
+			array( (bool) $s['gateways'], __( 'Payment methods chosen', 'eet-sales-registration-for-woocommerce' ) ),
+			array( (bool) get_option( 'eetsr_last_test' ), __( 'Connection checked', 'eet-sales-registration-for-woocommerce' ) ),
+			array( 'live' === $s['mode'], __( 'Live mode switched on', 'eet-sales-registration-for-woocommerce' ) ),
+		);
+	}
+
+	private static function render_checklist() {
+		$steps = self::checklist();
+		$done  = count( array_filter( array_column( $steps, 0 ) ) );
+		if ( count( $steps ) === $done ) {
+			return;
+		}
+		echo '<div class="card" style="max-width:900px;margin-top:16px"><h2 style="margin-top:0">';
+		/* translators: 1: number of finished steps, 2: number of all steps. */
+		printf( esc_html__( 'Setup: %1$d of %2$d done', 'eet-sales-registration-for-woocommerce' ), (int) $done, count( $steps ) );
+		echo '</h2><ul style="margin:0">';
+		foreach ( $steps as $step ) {
+			printf(
+				'<li style="margin-bottom:6px"><span class="dashicons %s" style="color:%s" aria-hidden="true"></span> %s<span class="screen-reader-text"> – %s</span></li>',
+				$step[0] ? 'dashicons-yes-alt' : 'dashicons-marker',
+				$step[0] ? '#00a32a' : '#a7aaad',
+				esc_html( $step[1] ),
+				esc_html( $step[0] ? __( 'done', 'eet-sales-registration-for-woocommerce' ) : __( 'to do', 'eet-sales-registration-for-woocommerce' ) )
+			);
+		}
+		echo '</ul></div>';
 	}
 
 	public static function action_links( $links ) {
@@ -196,7 +287,13 @@ class EETSR_Admin {
 		$counts = EETSR_Store::counts();
 		$labels = self::statuses();
 
+		if ( 'off' !== $s['mode'] || ! array_sum( $counts ) ) {
+			self::render_checklist();
+		}
+		$month = EETSR_Store::summary( ( new DateTimeImmutable( 'first day of this month 00:00:00', wp_timezone() ) )->getTimestamp() );
 		echo '<p style="font-size:14px;margin:16px 0 8px">';
+		/* translators: 1: number of sales, 2: amount. */
+		echo esc_html( sprintf( _n( 'This month: %1$d sale registered, %2$s in total.', 'This month: %1$d sales registered, %2$s in total.', $month['count'], 'eet-sales-registration-for-woocommerce' ), $month['count'], self::money( $month['total'] ) ) ) . ' ';
 		/* translators: %s: current mode. */
 		printf( esc_html__( 'Mode: %s.', 'eet-sales-registration-for-woocommerce' ), '<strong>' . esc_html( self::mode_label( $s['mode'] ) ) . '</strong>' );
 		if ( 'off' === $s['mode'] ) {
@@ -290,6 +387,7 @@ class EETSR_Admin {
 		$gateways = WC()->payment_gateways() ? WC()->payment_gateways()->payment_gateways() : array();
 		$methods  = WC()->shipping() ? WC()->shipping()->get_shipping_methods() : array();
 
+		self::render_checklist();
 		echo '<div class="card" style="max-width:900px;margin-top:16px"><h2 style="margin-top:0">' . esc_html__( 'What is registered', 'eet-sales-registration-for-woocommerce' ) . '</h2>';
 		echo '<p>' . esc_html__( 'From 1 January 2027 the Czech tax authority must be told about every payment taken in person – cash always, and card or QR payments made face to face or in your shop. Payments made remotely are not registered: online card payments through a payment gateway, bank transfers, and cash on delivery collected by a postal service and transferred to your account.', 'eet-sales-registration-for-woocommerce' ) . '</p>';
 		echo '<p>' . esc_html__( 'So an e-shop typically registers orders that customers pay when they pick them up, or pay to your own driver. Choose those payment methods below. If you are not sure whether a payment falls under registration, ask your accountant – the plugin sends what you tell it to.', 'eet-sales-registration-for-woocommerce' ) . ' <a href="https://eet.gov.cz/cs/koho-se-eet-tyka/kdo-musi-evidovat-trzby" target="_blank" rel="noopener">eet.gov.cz</a></p>';
@@ -487,6 +585,7 @@ class EETSR_Admin {
 		);
 		$reply = $xml ? EETSR_Client::send( $xml, 15 ) : array( 'result' => 'retry', 'message' => __( 'The message could not be signed.', 'eet-sales-registration-for-woocommerce' ), 'warnings' => array() );
 		if ( 'verified' === $reply['result'] ) {
+			update_option( 'eetsr_last_test', time(), false );
 			self::back( 'settings', 'test_ok', $reply['warnings'] ? __( 'Warnings:', 'eet-sales-registration-for-woocommerce' ) . ' ' . implode( '; ', $reply['warnings'] ) : '' );
 		}
 		self::back( 'settings', 'test_error', ( null !== ( $reply['code'] ?? null ) ? '[' . (int) $reply['code'] . '] ' : '' ) . $reply['message'] );

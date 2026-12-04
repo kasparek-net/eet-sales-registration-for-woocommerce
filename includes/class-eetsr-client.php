@@ -58,7 +58,8 @@ class EETSR_Client {
 			'trace'    => '',
 		);
 		if ( is_wp_error( $response ) ) {
-			$out['message'] = $response->get_error_message();
+			/* translators: %s: technical reason. */
+			$out['message'] = sprintf( __( 'The tax authority did not answer (%s).', 'eet-sales-registration-for-woocommerce' ), $response->get_error_message() );
 			return $out;
 		}
 		$out['trace'] = substr( (string) wp_remote_retrieve_header( $response, 'x-global-transaction-id' ), 0, 64 );

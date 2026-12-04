@@ -100,6 +100,7 @@ class EETSR_Settings {
 		if ( ! preg_match( '/^CZ[0-9]{8,10}$/', $eic ) ) {
 			return __( 'The certificate does not contain a taxpayer number (EIČ). It does not look like a cash-register certificate for EET.', 'eet-sales-registration-for-woocommerce' );
 		}
+		delete_option( 'eetsr_last_test' );
 		$key = self::encrypt( $read['pkey'] );
 		if ( '' === $key ) {
 			return __( 'The server cannot encrypt the private key (OpenSSL with AES-256-GCM is required).', 'eet-sales-registration-for-woocommerce' );
@@ -137,6 +138,7 @@ class EETSR_Settings {
 
 	public static function delete_certificate() {
 		delete_option( self::CERT_OPTION );
+		delete_option( 'eetsr_last_test' );
 	}
 
 	private static function secret() {

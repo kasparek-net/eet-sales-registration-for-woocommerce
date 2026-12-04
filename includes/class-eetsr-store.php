@@ -150,6 +150,40 @@ class EETSR_Store {
 		);
 	}
 
+	/** Number and sum of sales registered for real since a moment. */
+	public static function summary( $since ) {
+		global $wpdb;
+		$row = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->prepare( 'SELECT COUNT(*) AS n, COALESCE(SUM(amount), 0) AS total FROM %i WHERE status = %s AND verify = 0 AND sale_time >= %d', self::table(), self::SENT, (int) $since )
+		);
+		return array(
+			'count' => $row ? (int) $row->n : 0,
+			'total' => $row ? (float) $row->total : 0.0,
+		);
+	}
+
+	/**
+	 * Rows of several orders in one query, for the orders list.
+	 *
+	 * @param int[] $order_ids
+	 * @return array<int,object[]> Rows keyed by order id.
+	 */
+	public static function for_orders( array $order_ids ) {
+		global $wpdb;
+		$order_ids = array_values( array_unique( array_filter( array_map( 'intval', $order_ids ) ) ) );
+		$out       = array_fill_keys( $order_ids, array() );
+		if ( ! $order_ids ) {
+			return $out;
+		}
+		$marks = implode( ',', array_fill( 0, count( $order_ids ), '%d' ) );
+		// Only %d placeholders are interpolated; the ids go through prepare().
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE order_id IN ($marks) ORDER BY id ASC", array_merge( array( self::table() ), $order_ids ) ) ); // phpcs:ignore WordPress.DB, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		foreach ( (array) $rows as $row ) {
+			$out[ (int) $row->order_id ][] = $row;
+		}
+		return $out;
+	}
+
 	public static function counts() {
 		global $wpdb;
 		$out = array();

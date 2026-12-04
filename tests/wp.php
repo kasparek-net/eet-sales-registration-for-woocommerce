@@ -13,6 +13,9 @@ if ( ! is_file( $p12 ) || ! class_exists( 'EETSR_Registrar' ) ) {
 	WP_CLI::error( 'Missing test certificate or the plugin is not active.' );
 }
 
+if ( ! class_exists( 'EETSR_Admin' ) ) {
+	require_once EETSR_PLUGIN_PATH . 'includes/class-eetsr-admin.php';
+}
 $fail = 0;
 $ok   = function ( $cond, $name ) use ( &$fail ) {
 	WP_CLI::log( ( $cond ? '  ok   ' : '  FAIL ' ) . $name );
@@ -161,6 +164,17 @@ try {
 	$ok( 3 === count( $q['rows'] ) && $q['total'] >= 6, 'query filters by status and paginates (' . $q['total'] . ' sent)' );
 	$q = EETSR_Store::query( array( 'search' => $rows( $cod )[0]->pok ) );
 	$ok( 1 === $q['total'], 'search by confirmation code' );
+	$sum = EETSR_Store::summary( time() - 3 * HOUR_IN_SECONDS ); // One test sale was moved two hours back.
+	$ok( $sum['count'] >= 6 && $sum['total'] > 0, 'summary counts registered sales only (' . $sum['count'] . ', ' . $sum['total'] . ')' );
+	$many = EETSR_Store::for_orders( array( $cod->get_id(), $bacs->get_id() ) );
+	$ok( 2 === count( $many[ $cod->get_id() ] ) && array() === $many[ $bacs->get_id() ], 'rows of several orders are loaded at once' );
+
+	WP_CLI::log( 'Setup checklist' );
+	$steps = array_column( EETSR_Admin::checklist(), 0 );
+	$ok( array( true, true, true, false, true ) === $steps, 'checklist reflects the settings; connection not yet checked' );
+	update_option( 'eetsr_last_test', time(), false );
+	EETSR_Settings::store_certificate( file_get_contents( $p12 ), $pw );
+	$ok( false === get_option( 'eetsr_last_test' ), 'a new certificate asks for a new connection check' );
 } finally {
 	global $wpdb;
 	foreach ( $made as $id ) {
@@ -175,6 +189,7 @@ try {
 	}
 	as_unschedule_all_actions( EETSR_Registrar::RETRY_HOOK, array(), 'eetsr' );
 	false === $backup[0] ? delete_option( EETSR_Settings::OPTION ) : update_option( EETSR_Settings::OPTION, $backup[0] );
+	delete_option( 'eetsr_last_test' );
 	false === $backup[1] ? delete_option( EETSR_Settings::CERT_OPTION ) : update_option( EETSR_Settings::CERT_OPTION, $backup[1], false );
 }
 

@@ -33,441 +33,499 @@ msgstr "Jakub Kašpárek"
 msgid "https://github.com/kasparek-net"
 msgstr "https://github.com/kasparek-net"
 
-#: includes/class-eetsr-admin.php:32
-#: includes/class-eetsr-admin.php:147
-#: includes/class-eetsr-admin.php:424
+#: includes/class-eetsr-admin.php:43
+msgid "Sales paid in person are reported to the Czech Financial Administration as the law on sales registration requires. The report contains our taxpayer number, the place and time of the payment, the receipt number and the total amount. It contains no personal data of the customer."
+msgstr "Tržby zaplacené osobně hlásíme Finanční správě, jak ukládá zákon o evidenci tržeb. Hlášení obsahuje naše identifikační číslo, místo a čas platby, číslo účtenky a celkovou částku. Neobsahuje žádné osobní údaje zákazníka."
+
+#: includes/class-eetsr-admin.php:57
+#: includes/class-eetsr-admin.php:60
+msgid "EET"
+msgstr "EET"
+
+#: includes/class-eetsr-admin.php:92
+msgid "Certificate uploaded"
+msgstr "Certifikát nahrán"
+
+#: includes/class-eetsr-admin.php:93
+msgid "Registration unit number filled in"
+msgstr "Číslo evidenční jednotky vyplněno"
+
+#: includes/class-eetsr-admin.php:94
+msgid "Payment methods chosen"
+msgstr "Způsoby platby vybrány"
+
+#: includes/class-eetsr-admin.php:95
+msgid "Connection checked"
+msgstr "Spojení vyzkoušeno"
+
+#: includes/class-eetsr-admin.php:96
+msgid "Live mode switched on"
+msgstr "Ostrý provoz zapnut"
+
+#. translators: 1: number of finished steps, 2: number of all steps.
+#: includes/class-eetsr-admin.php:108
+#, php-format
+msgid "Setup: %1$d of %2$d done"
+msgstr "Nastavení: hotovo %1$d z %2$d"
+
+#: includes/class-eetsr-admin.php:116
+msgid "done"
+msgstr "hotovo"
+
+#: includes/class-eetsr-admin.php:116
+msgid "to do"
+msgstr "zbývá"
+
+#: includes/class-eetsr-admin.php:123
+#: includes/class-eetsr-admin.php:238
+#: includes/class-eetsr-admin.php:522
 msgid "Settings"
 msgstr "Nastavení"
 
-#: includes/class-eetsr-admin.php:37
-#: includes/class-eetsr-admin.php:400
+#: includes/class-eetsr-admin.php:128
+#: includes/class-eetsr-admin.php:498
 msgid "EET 2.0"
 msgstr "EET 2.0"
 
-#: includes/class-eetsr-admin.php:50
+#: includes/class-eetsr-admin.php:141
 msgid "You are not allowed to do this."
 msgstr "K tomuhle nemáte oprávnění."
 
-#: includes/class-eetsr-admin.php:63
+#: includes/class-eetsr-admin.php:154
 msgid "Registered"
 msgstr "Zaevidováno"
 
-#: includes/class-eetsr-admin.php:64
+#: includes/class-eetsr-admin.php:155
 msgid "Waiting to be sent"
 msgstr "Čeká na odeslání"
 
-#: includes/class-eetsr-admin.php:65
+#: includes/class-eetsr-admin.php:156
 msgid "Not registered"
 msgstr "Nezaevidováno"
 
-#: includes/class-eetsr-admin.php:66
+#: includes/class-eetsr-admin.php:157
 msgid "Verification only"
 msgstr "Jen ověření"
 
-#: includes/class-eetsr-admin.php:81
+#: includes/class-eetsr-admin.php:172
 msgid "playground, not valid"
 msgstr "testovací prostředí, neplatný"
 
 #. translators: 1: error code, 2: error text.
-#: includes/class-eetsr-admin.php:84
+#: includes/class-eetsr-admin.php:175
 #, php-format
 msgid "Error %1$d: %2$s"
 msgstr "Chyba %1$d: %2$s"
 
 #. translators: 1: warning code, 2: warning text.
-#: includes/class-eetsr-admin.php:91
+#: includes/class-eetsr-admin.php:182
 #, php-format
 msgid "Warning %1$d: %2$s"
 msgstr "Varování %1$d: %2$s"
 
-#: includes/class-eetsr-admin.php:109
+#: includes/class-eetsr-admin.php:200
 msgid "Settings saved."
 msgstr "Nastavení uloženo."
 
-#: includes/class-eetsr-admin.php:110
+#: includes/class-eetsr-admin.php:201
 msgid "Settings saved and the certificate was stored."
 msgstr "Nastavení uloženo a certifikát nahrán."
 
-#: includes/class-eetsr-admin.php:111
+#: includes/class-eetsr-admin.php:202
 msgid "The certificate was removed."
 msgstr "Certifikát byl odebrán."
 
-#: includes/class-eetsr-admin.php:112
+#: includes/class-eetsr-admin.php:203
 msgid "Settings saved, but the certificate was not stored:"
 msgstr "Nastavení uloženo, ale certifikát se nepodařilo nahrát:"
 
-#: includes/class-eetsr-admin.php:113
+#: includes/class-eetsr-admin.php:204
 msgid "Connection works: the tax authority accepted a verification message signed with your certificate. Nothing was registered."
 msgstr "Spojení funguje: Finanční správa přijala ověřovací zprávu podepsanou vaším certifikátem. Nic se nezaevidovalo."
 
-#: includes/class-eetsr-admin.php:114
+#: includes/class-eetsr-admin.php:205
 msgid "The verification message failed:"
 msgstr "Ověřovací zpráva neprošla:"
 
-#: includes/class-eetsr-admin.php:115
+#: includes/class-eetsr-admin.php:206
 msgid "The sale was sent and accepted."
 msgstr "Tržba byla odeslána a přijata."
 
-#: includes/class-eetsr-admin.php:116
+#: includes/class-eetsr-admin.php:207
 msgid "The sale was not accepted:"
 msgstr "Tržba nebyla přijata:"
 
-#: includes/class-eetsr-admin.php:131
+#: includes/class-eetsr-admin.php:222
 msgid "Open the overview"
 msgstr "Otevřít přehled"
 
-#: includes/class-eetsr-admin.php:143
+#: includes/class-eetsr-admin.php:234
 msgid "EET 2.0 – sales registration"
 msgstr "EET 2.0 – evidence tržeb"
 
-#: includes/class-eetsr-admin.php:146
+#: includes/class-eetsr-admin.php:237
 msgid "Overview"
 msgstr "Přehled"
 
-#: includes/class-eetsr-admin.php:158
+#: includes/class-eetsr-admin.php:249
 msgid "Off"
 msgstr "Vypnuto"
 
-#: includes/class-eetsr-admin.php:159
+#: includes/class-eetsr-admin.php:250
 msgid "Verification mode"
 msgstr "Ověřovací režim"
 
-#: includes/class-eetsr-admin.php:160
+#: includes/class-eetsr-admin.php:251
 msgid "Live"
 msgstr "Ostrý provoz"
 
+#. translators: 1: number of sales, 2: amount.
+#: includes/class-eetsr-admin.php:296
+#, php-format
+msgid "This month: %1$d sale registered, %2$s in total."
+msgid_plural "This month: %1$d sales registered, %2$s in total."
+msgstr[0] "Tento měsíc: zaevidována %1$d tržba, celkem %2$s."
+msgstr[1] "Tento měsíc: zaevidovány %1$d tržby, celkem %2$s."
+msgstr[2] "Tento měsíc: zaevidováno %1$d tržeb, celkem %2$s."
+
 #. translators: %s: current mode.
-#: includes/class-eetsr-admin.php:201
+#: includes/class-eetsr-admin.php:298
 #, php-format
 msgid "Mode: %s."
 msgstr "Režim: %s."
 
-#: includes/class-eetsr-admin.php:203
+#: includes/class-eetsr-admin.php:300
 msgid "Nothing is sent to the tax authority."
 msgstr "Finanční správě se nic neposílá."
 
-#: includes/class-eetsr-admin.php:205
+#: includes/class-eetsr-admin.php:302
 msgid "Messages are sent only to check that everything works; no sale is registered."
 msgstr "Zprávy se posílají jen pro kontrolu, že vše funguje; žádná tržba se neeviduje."
 
-#: includes/class-eetsr-admin.php:208
+#: includes/class-eetsr-admin.php:305
 msgid "Developer playground is in use – confirmation codes are not valid."
 msgstr "Používá se vývojářské testovací prostředí – potvrzovací kódy nejsou platné."
 
-#: includes/class-eetsr-admin.php:210
+#: includes/class-eetsr-admin.php:307
 msgid "Change in settings"
 msgstr "Změnit v nastavení"
 
-#: includes/class-eetsr-admin.php:213
+#: includes/class-eetsr-admin.php:310
 msgid "All"
 msgstr "Vše"
 
-#: includes/class-eetsr-admin.php:232
+#: includes/class-eetsr-admin.php:329
 msgid "From"
 msgstr "Od"
 
-#: includes/class-eetsr-admin.php:233
+#: includes/class-eetsr-admin.php:330
 msgid "To"
 msgstr "Do"
 
-#: includes/class-eetsr-admin.php:234
+#: includes/class-eetsr-admin.php:331
 msgid "Number or confirmation code"
 msgstr "Číslo nebo potvrzovací kód"
 
-#: includes/class-eetsr-admin.php:235
+#: includes/class-eetsr-admin.php:332
 msgid "Filter"
 msgstr "Filtrovat"
 
-#: includes/class-eetsr-admin.php:236
+#: includes/class-eetsr-admin.php:333
 msgid "Export CSV"
 msgstr "Export do CSV"
 
-#: includes/class-eetsr-admin.php:241
-#: includes/class-eetsr-admin.php:536
+#: includes/class-eetsr-admin.php:338
+#: includes/class-eetsr-admin.php:635
 msgid "Date and time"
 msgstr "Datum a čas"
 
-#: includes/class-eetsr-admin.php:242
-#: includes/class-eetsr-admin.php:537
+#: includes/class-eetsr-admin.php:339
+#: includes/class-eetsr-admin.php:636
 msgid "Order"
 msgstr "Objednávka"
 
-#: includes/class-eetsr-admin.php:243
-#: includes/class-eetsr-admin.php:538
+#: includes/class-eetsr-admin.php:340
+#: includes/class-eetsr-admin.php:637
 msgid "Receipt number"
 msgstr "Číslo účtenky"
 
-#: includes/class-eetsr-admin.php:244
-#: includes/class-eetsr-admin.php:539
+#: includes/class-eetsr-admin.php:341
+#: includes/class-eetsr-admin.php:638
 msgid "Amount"
 msgstr "Částka"
 
-#: includes/class-eetsr-admin.php:245
-#: includes/class-eetsr-admin.php:540
+#: includes/class-eetsr-admin.php:342
+#: includes/class-eetsr-admin.php:639
 msgid "Status"
 msgstr "Stav"
 
-#: includes/class-eetsr-admin.php:246
+#: includes/class-eetsr-admin.php:343
 msgid "Confirmation code / reason"
 msgstr "Potvrzovací kód / důvod"
 
-#: includes/class-eetsr-admin.php:253
+#: includes/class-eetsr-admin.php:350
 msgid "No sales yet. They appear here as soon as an order paid by a selected payment method reaches the chosen status."
 msgstr "Zatím tu nic není. Tržby se objeví, jakmile objednávka placená vybraným způsobem přejde do zvoleného stavu."
 
-#: includes/class-eetsr-admin.php:259
+#: includes/class-eetsr-admin.php:356
 msgid "refund"
 msgstr "vrácení peněz"
 
-#: includes/class-eetsr-admin.php:266
-#: includes/class-eetsr-admin.php:417
+#: includes/class-eetsr-admin.php:363
+#: includes/class-eetsr-admin.php:515
 msgid "Send again"
 msgstr "Odeslat znovu"
 
-#: includes/class-eetsr-admin.php:293
+#: includes/class-eetsr-admin.php:391
 msgid "What is registered"
 msgstr "Co se eviduje"
 
-#: includes/class-eetsr-admin.php:294
+#: includes/class-eetsr-admin.php:392
 msgid "From 1 January 2027 the Czech tax authority must be told about every payment taken in person – cash always, and card or QR payments made face to face or in your shop. Payments made remotely are not registered: online card payments through a payment gateway, bank transfers, and cash on delivery collected by a postal service and transferred to your account."
 msgstr "Od 1. ledna 2027 se Finanční správě hlásí každá platba přijatá osobně – hotovost vždy, karta a QR kód tehdy, když zákazník platí při osobním kontaktu nebo ve vaší provozovně. Platby na dálku se neevidují: karta online přes platební bránu, převod na účet a dobírka, kterou vybere poštovní služba a pošle vám ji na účet."
 
-#: includes/class-eetsr-admin.php:295
+#: includes/class-eetsr-admin.php:393
 msgid "So an e-shop typically registers orders that customers pay when they pick them up, or pay to your own driver. Choose those payment methods below. If you are not sure whether a payment falls under registration, ask your accountant – the plugin sends what you tell it to."
 msgstr "E-shop tedy typicky eviduje objednávky, které zákazník zaplatí při osobním odběru nebo vašemu vlastnímu řidiči. Tyto způsoby platby vyberte níže. Nejste-li si jistí, jestli některá platba pod evidenci spadá, zeptejte se účetní – plugin odesílá to, co mu nastavíte."
 
-#: includes/class-eetsr-admin.php:296
+#: includes/class-eetsr-admin.php:394
 msgid "Before you start"
 msgstr "Než začnete"
 
-#: includes/class-eetsr-admin.php:297
+#: includes/class-eetsr-admin.php:395
 msgid "In the MOJE daně portal (tax information box, DIS+) report your registration units – the e-shop and the shop or pick-up point where you take payments. Each unit gets a number."
 msgstr "Na portálu MOJE daně (daňová informační schránka, DIS+) oznamte své evidenční jednotky – e-shop a prodejnu nebo výdejní místo, kde přijímáte platby. Každá jednotka dostane číslo."
 
-#: includes/class-eetsr-admin.php:298
+#: includes/class-eetsr-admin.php:396
 msgid "In the same portal create a cash-register certificate and download the .p12 file together with its password."
 msgstr "Na stejném portálu si vytvořte pokladní certifikát a stáhněte soubor .p12 i s heslem."
 
-#: includes/class-eetsr-admin.php:299
+#: includes/class-eetsr-admin.php:397
 msgid "Upload the file here, fill in the unit number and choose the payment methods."
 msgstr "Soubor nahrajte sem, vyplňte číslo jednotky a vyberte způsoby platby."
 
-#: includes/class-eetsr-admin.php:300
+#: includes/class-eetsr-admin.php:398
 msgid "Press “Send a verification message”, or switch on the verification mode for a few days. When it works, switch to Live."
 msgstr "Klikněte na „Odeslat ověřovací zprávu“, nebo na pár dní zapněte ověřovací režim. Až vše funguje, přepněte na ostrý provoz."
 
-#: includes/class-eetsr-admin.php:308
+#: includes/class-eetsr-admin.php:406
 msgid "Mode"
 msgstr "Režim"
 
-#: includes/class-eetsr-admin.php:310
+#: includes/class-eetsr-admin.php:408
 msgid "Off – nothing is sent."
 msgstr "Vypnuto – nic se neposílá."
 
-#: includes/class-eetsr-admin.php:311
+#: includes/class-eetsr-admin.php:409
 msgid "Verification mode – orders are sent only as a test. The tax authority checks them and registers nothing."
 msgstr "Ověřovací režim – objednávky se posílají jen na zkoušku. Finanční správa je zkontroluje a nic nezaeviduje."
 
-#: includes/class-eetsr-admin.php:312
+#: includes/class-eetsr-admin.php:410
 msgid "Live – sales are registered."
 msgstr "Ostrý provoz – tržby se evidují."
 
-#: includes/class-eetsr-admin.php:318
+#: includes/class-eetsr-admin.php:416
 msgid "Certificate"
 msgstr "Certifikát"
 
 #. translators: %s: date.
-#: includes/class-eetsr-admin.php:322
+#: includes/class-eetsr-admin.php:420
 #, php-format
 msgid "valid until %s"
 msgstr "platí do %s"
 
-#: includes/class-eetsr-admin.php:323
+#: includes/class-eetsr-admin.php:421
 msgid "Remove the certificate? Sales cannot be sent without it."
 msgstr "Odebrat certifikát? Bez něj nejde tržby odesílat."
 
-#: includes/class-eetsr-admin.php:323
+#: includes/class-eetsr-admin.php:421
 msgid "Remove"
 msgstr "Odebrat"
 
-#: includes/class-eetsr-admin.php:324
+#: includes/class-eetsr-admin.php:422
 msgid "To replace it, upload a new file:"
 msgstr "Chcete-li ho vyměnit, nahrajte nový soubor:"
 
-#: includes/class-eetsr-admin.php:326
+#: includes/class-eetsr-admin.php:424
 msgid "File (.p12)"
 msgstr "Soubor (.p12)"
 
-#: includes/class-eetsr-admin.php:327
+#: includes/class-eetsr-admin.php:425
 msgid "Password of the file"
 msgstr "Heslo k souboru"
 
-#: includes/class-eetsr-admin.php:328
+#: includes/class-eetsr-admin.php:426
 msgid "The password is used once to open the file and is not saved. The private key is stored encrypted in the database."
 msgstr "Heslo se použije jednou k otevření souboru a neukládá se. Soukromý klíč je v databázi uložen zašifrovaně."
 
-#: includes/class-eetsr-admin.php:331
+#: includes/class-eetsr-admin.php:429
 msgid "Registration unit number"
 msgstr "Číslo evidenční jednotky"
 
-#: includes/class-eetsr-admin.php:333
+#: includes/class-eetsr-admin.php:431
 msgid "The number of the unit where the payment is taken (for example your pick-up point), as shown in MOJE daně."
 msgstr "Číslo jednotky, ve které platbu přijímáte (například vaše výdejní místo), jak ho ukazuje portál MOJE daně."
 
-#: includes/class-eetsr-admin.php:335
+#: includes/class-eetsr-admin.php:433
 msgid "Cash register name"
 msgstr "Označení pokladny"
 
-#: includes/class-eetsr-admin.php:337
+#: includes/class-eetsr-admin.php:435
 msgid "Your own label for this e-shop as a cash register, up to 20 characters without diacritics."
 msgstr "Vaše vlastní označení tohoto e-shopu jako pokladny, nejvýš 20 znaků bez diakritiky."
 
-#: includes/class-eetsr-admin.php:339
+#: includes/class-eetsr-admin.php:437
 msgid "Payment methods to register"
 msgstr "Evidované způsoby platby"
 
-#: includes/class-eetsr-admin.php:346
+#: includes/class-eetsr-admin.php:444
 msgid "disabled"
 msgstr "vypnuto"
 
-#: includes/class-eetsr-admin.php:349
+#: includes/class-eetsr-admin.php:447
 msgid "Tick only methods where the customer pays you in person. Do not tick online card payments or bank transfers."
 msgstr "Zaškrtněte jen způsoby, kdy vám zákazník platí osobně. Kartu online ani převod na účet nezaškrtávejte."
 
-#: includes/class-eetsr-admin.php:351
+#: includes/class-eetsr-admin.php:449
 msgid "Only with these shipping methods"
 msgstr "Jen s těmito způsoby dopravy"
 
-#: includes/class-eetsr-admin.php:360
+#: includes/class-eetsr-admin.php:458
 msgid "Leave everything unticked to register the chosen payment methods with any shipping. Tick for example Local pickup when cash on delivery sent by a carrier should not be registered."
 msgstr "Nezaškrtnete-li nic, evidují se vybrané způsoby platby s jakoukoli dopravou. Zaškrtněte třeba Osobní odběr, pokud se dobírka poslaná dopravcem evidovat nemá."
 
-#: includes/class-eetsr-admin.php:362
+#: includes/class-eetsr-admin.php:460
 msgid "Register when the order becomes"
 msgstr "Zaevidovat, když objednávka přejde do stavu"
 
-#: includes/class-eetsr-admin.php:367
+#: includes/class-eetsr-admin.php:465
 msgid "Never automatically – only with the button in the order"
 msgstr "Nikdy automaticky – jen tlačítkem v objednávce"
 
-#: includes/class-eetsr-admin.php:368
+#: includes/class-eetsr-admin.php:466
 msgid "Pick the status you set at the moment the customer pays you. The sale is sent right then, with that date and time."
 msgstr "Vyberte stav, který nastavujete ve chvíli, kdy vám zákazník zaplatí. Tržba se odešle hned, s tímto datem a časem."
 
-#: includes/class-eetsr-admin.php:370
+#: includes/class-eetsr-admin.php:468
 msgid "Refunds"
 msgstr "Vrácení peněz"
 
-#: includes/class-eetsr-admin.php:370
+#: includes/class-eetsr-admin.php:468
 msgid "When a registered order is refunded, send the refund as a negative sale."
 msgstr "Když u zaevidované objednávky vrátíte peníze, odeslat vrácení jako zápornou tržbu."
 
-#: includes/class-eetsr-admin.php:372
+#: includes/class-eetsr-admin.php:470
 msgid "Confirmation code for the customer"
 msgstr "Potvrzovací kód pro zákazníka"
 
-#: includes/class-eetsr-admin.php:372
+#: includes/class-eetsr-admin.php:470
 msgid "Show the confirmation code in order e-mails and in the customer account."
 msgstr "Ukázat potvrzovací kód v e-mailech k objednávce a v zákaznickém účtu."
 
-#: includes/class-eetsr-admin.php:372
+#: includes/class-eetsr-admin.php:470
 msgid "Not required by law – EET 2.0 has no receipt duty."
 msgstr "Zákon to nevyžaduje – EET 2.0 povinnost vydat účtenku nemá."
 
-#: includes/class-eetsr-admin.php:374
+#: includes/class-eetsr-admin.php:472
 msgid "E-mail for warnings"
 msgstr "E-mail pro upozornění"
 
-#: includes/class-eetsr-admin.php:374
+#: includes/class-eetsr-admin.php:472
 msgid "Once a day, only when something is wrong: a sale that has not been delivered, or a certificate about to expire."
 msgstr "Jednou denně a jen když je něco v nepořádku: tržba, která nedorazila, nebo certifikát před koncem platnosti."
 
-#: includes/class-eetsr-admin.php:376
+#: includes/class-eetsr-admin.php:474
 msgid "Wait for the reply"
 msgstr "Čekat na odpověď"
 
-#: includes/class-eetsr-admin.php:376
+#: includes/class-eetsr-admin.php:474
 msgid "seconds"
 msgstr "sekund"
 
-#: includes/class-eetsr-admin.php:376
+#: includes/class-eetsr-admin.php:474
 msgid "If the tax authority does not answer in time, the order is saved normally and the sale is sent again in a few minutes."
 msgstr "Když Finanční správa včas neodpoví, objednávka se uloží normálně a tržba se za pár minut odešle znovu."
 
-#: includes/class-eetsr-admin.php:379
+#: includes/class-eetsr-admin.php:477
 msgid "Save settings"
 msgstr "Uložit nastavení"
 
-#: includes/class-eetsr-admin.php:382
+#: includes/class-eetsr-admin.php:480
 msgid "Check the connection"
 msgstr "Vyzkoušet spojení"
 
-#: includes/class-eetsr-admin.php:383
+#: includes/class-eetsr-admin.php:481
 msgid "Sends a verification message for 1 Kč signed with your certificate. The tax authority checks it and registers nothing."
 msgstr "Odešle ověřovací zprávu na 1 Kč podepsanou vaším certifikátem. Finanční správa ji zkontroluje a nic nezaeviduje."
 
-#: includes/class-eetsr-admin.php:385
+#: includes/class-eetsr-admin.php:483
 msgid "Send a verification message"
 msgstr "Odeslat ověřovací zprávu"
 
-#: includes/class-eetsr-admin.php:387
+#: includes/class-eetsr-admin.php:485
 msgid "Upload the certificate and fill in the unit number first."
 msgstr "Nejdřív nahrajte certifikát a vyplňte číslo jednotky."
 
-#: includes/class-eetsr-admin.php:413
+#: includes/class-eetsr-admin.php:511
 msgid "Refund"
 msgstr "Vrácení peněz"
 
-#: includes/class-eetsr-admin.php:413
+#: includes/class-eetsr-admin.php:511
 msgid "Sale"
 msgstr "Tržba"
 
-#: includes/class-eetsr-admin.php:424
+#: includes/class-eetsr-admin.php:522
 msgid "Registration is switched off."
 msgstr "Evidence je vypnutá."
 
-#: includes/class-eetsr-admin.php:432
+#: includes/class-eetsr-admin.php:530
 msgid "This order will be registered automatically when it reaches the chosen status."
 msgstr "Tato objednávka se zaeviduje sama, až přejde do zvoleného stavu."
 
-#: includes/class-eetsr-admin.php:432
+#: includes/class-eetsr-admin.php:530
 msgid "Not registered automatically:"
 msgstr "Sama se nezaeviduje:"
 
-#: includes/class-eetsr-admin.php:434
+#: includes/class-eetsr-admin.php:532
 msgid "Register the whole order total as a sale taken right now?"
 msgstr "Zaevidovat celou částku objednávky jako tržbu přijatou právě teď?"
 
-#: includes/class-eetsr-admin.php:434
+#: includes/class-eetsr-admin.php:532
 msgid "Register the sale now"
 msgstr "Zaevidovat tržbu teď"
 
-#: includes/class-eetsr-admin.php:470
+#: includes/class-eetsr-admin.php:568
 msgid "The certificate or the unit number is missing."
 msgstr "Chybí certifikát nebo číslo jednotky."
 
-#: includes/class-eetsr-admin.php:488
+#: includes/class-eetsr-admin.php:586
 msgid "The message could not be signed."
 msgstr "Zprávu se nepodařilo podepsat."
 
-#: includes/class-eetsr-admin.php:490
+#: includes/class-eetsr-admin.php:589
 msgid "Warnings:"
 msgstr "Varování:"
 
-#: includes/class-eetsr-admin.php:514
+#: includes/class-eetsr-admin.php:613
 msgid "This order cannot be registered."
 msgstr "Tuto objednávku nejde zaevidovat."
 
-#: includes/class-eetsr-admin.php:541
+#: includes/class-eetsr-admin.php:640
 msgid "Confirmation code"
 msgstr "Potvrzovací kód"
 
-#: includes/class-eetsr-admin.php:542
+#: includes/class-eetsr-admin.php:641
 msgid "Note"
 msgstr "Poznámka"
 
+#. translators: %s: technical reason.
+#: includes/class-eetsr-client.php:62
+#, php-format
+msgid "The tax authority did not answer (%s)."
+msgstr "Finanční správa neodpověděla (%s)."
+
 #. translators: %d: HTTP status code.
-#: includes/class-eetsr-client.php:68
+#: includes/class-eetsr-client.php:69
 #, php-format
 msgid "Unexpected reply from the tax authority (HTTP %d)."
 msgstr "Nečekaná odpověď Finanční správy (HTTP %d)."
@@ -589,6 +647,6 @@ msgstr "Tento soubor není certifikát, který plugin umí přečíst. Nahrajte 
 msgid "The certificate does not contain a taxpayer number (EIČ). It does not look like a cash-register certificate for EET."
 msgstr "Certifikát neobsahuje evidenční identifikační číslo (EIČ). Nevypadá jako pokladní certifikát pro EET."
 
-#: includes/class-eetsr-settings.php:105
+#: includes/class-eetsr-settings.php:106
 msgid "The server cannot encrypt the private key (OpenSSL with AES-256-GCM is required)."
 msgstr "Server neumí soukromý klíč zašifrovat (je potřeba OpenSSL s AES-256-GCM)."

@@ -139,12 +139,27 @@ T = {
 "This file is not a certificate the plugin can read. Upload the .p12 file downloaded from MOJE daně.": "Tento soubor není certifikát, který plugin umí přečíst. Nahrajte soubor .p12 stažený z portálu MOJE daně.",
 "The certificate does not contain a taxpayer number (EIČ). It does not look like a cash-register certificate for EET.": "Certifikát neobsahuje evidenční identifikační číslo (EIČ). Nevypadá jako pokladní certifikát pro EET.",
 "The server cannot encrypt the private key (OpenSSL with AES-256-GCM is required).": "Server neumí soukromý klíč zašifrovat (je potřeba OpenSSL s AES-256-GCM).",
+"The tax authority did not answer (%s).": "Finanční správa neodpověděla (%s).",
+"Sales paid in person are reported to the Czech Financial Administration as the law on sales registration requires. The report contains our taxpayer number, the place and time of the payment, the receipt number and the total amount. It contains no personal data of the customer.": "Tržby zaplacené osobně hlásíme Finanční správě, jak ukládá zákon o evidenci tržeb. Hlášení obsahuje naše identifikační číslo, místo a čas platby, číslo účtenky a celkovou částku. Neobsahuje žádné osobní údaje zákazníka.",
+"EET": "EET",
+"Certificate uploaded": "Certifikát nahrán",
+"Registration unit number filled in": "Číslo evidenční jednotky vyplněno",
+"Payment methods chosen": "Způsoby platby vybrány",
+"Connection checked": "Spojení vyzkoušeno",
+"Live mode switched on": "Ostrý provoz zapnut",
+"Setup: %1$d of %2$d done": "Nastavení: hotovo %1$d z %2$d",
+"done": "hotovo",
+"to do": "zbývá",
 }
 PLURAL = {
 "%1$d sale has not reached the tax authority (since %2$s). The law allows 48 hours.": [
   "%1$d tržba nedorazila Finanční správě (od %2$s). Zákon dává 48 hodin.",
   "%1$d tržby nedorazily Finanční správě (nejstarší od %2$s). Zákon dává 48 hodin.",
   "%1$d tržeb nedorazilo Finanční správě (nejstarší od %2$s). Zákon dává 48 hodin."],
+"This month: %1$d sale registered, %2$s in total.": [
+  "Tento měsíc: zaevidována %1$d tržba, celkem %2$s.",
+  "Tento měsíc: zaevidovány %1$d tržby, celkem %2$s.",
+  "Tento měsíc: zaevidováno %1$d tržeb, celkem %2$s."],
 }
 esc = lambda t: t.replace("\\", "\\\\").replace('"', '\\"')
 pot = (HERE / f"{DOMAIN}.pot").read_text(encoding="utf-8")
