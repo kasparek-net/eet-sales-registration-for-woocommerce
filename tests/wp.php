@@ -135,6 +135,23 @@ try {
 	$ok( false !== strpos( $sent_xml, 'prvni_zaslani="false"' ) && false !== strpos( $sent_xml, 'dat_trzby="' . EETSR_Message::time( $r[0]->sale_time ) . '"' ), 'retry is marked as repeated and keeps the original sale time' );
 	$ok( ! EETSR_Registrar::problems(), 'no problems remain' );
 
+	WP_CLI::log( 'Reply that belongs to another message' );
+	$fake = function () {
+		return array(
+			'headers'  => array(),
+			'response' => array( 'code' => 200, 'message' => 'OK' ),
+			'cookies'  => array(),
+			'body'     => '<s:Envelope xmlns:s="' . EETSR_Message::NS_SOAP . '"><s:Body><e:Odpoved xmlns:e="' . EETSR_Message::NS_EET . '"><e:Hlavicka uuid_zpravy="11111111-1111-4111-8111-111111111111" dat_prij="2027-01-01T10:00:00+01:00"/><e:Potvrzeni pok="987a6be5-6af5-44f3-b4fc-987654321000-01"/></e:Odpoved></s:Body></s:Envelope>',
+		);
+	};
+	add_filter( 'pre_http_request', $fake );
+	$alien = $order( 'cod', 99 );
+	$alien->update_status( 'completed' );
+	remove_filter( 'pre_http_request', $fake );
+	$r = $rows( $alien );
+	$ok( EETSR_Store::PENDING === $r[0]->status && '' === $r[0]->pok, 'a confirmation for a different message is not accepted' );
+	$ok( EETSR_Store::SENT === EETSR_Registrar::send( (int) $r[0]->id ), 'the sale is delivered on the next attempt' );
+
 	WP_CLI::log( 'Verification mode and manual registration' );
 	EETSR_Settings::save( array_merge( $base, array( 'mode' => 'verify' ) ) );
 	$v = $order( 'cod', 50 );

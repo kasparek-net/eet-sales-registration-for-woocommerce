@@ -183,7 +183,8 @@ class EETSR_Registrar {
 			return self::finish( $row, array( 'result' => 'retry', 'message' => $message ), false );
 		}
 
-		$xml = EETSR_Message::build(
+		$uuid = EETSR_Message::uuid();
+		$xml  = EETSR_Message::build(
 			array(
 				'eic'      => $cert['eic'],
 				'unit'     => $unit,
@@ -193,7 +194,7 @@ class EETSR_Registrar {
 				'amount'   => (float) $row->amount,
 				'first'    => 0 === (int) $row->attempts,
 				'verify'   => (bool) (int) $row->verify,
-				'uuid'     => EETSR_Message::uuid(),
+				'uuid'     => $uuid,
 				'sent'     => time(),
 			),
 			$cert['cert'],
@@ -202,7 +203,7 @@ class EETSR_Registrar {
 		if ( ! $xml ) {
 			return self::finish( $row, array( 'result' => 'retry', 'message' => __( 'The message could not be signed with the stored certificate.', 'eet-sales-registration-for-woocommerce' ) ), false );
 		}
-		return self::finish( $row, EETSR_Client::send( $xml, (int) EETSR_Settings::get( 'timeout' ) ), true );
+		return self::finish( $row, EETSR_Client::send( $xml, (int) EETSR_Settings::get( 'timeout' ), $uuid ), true );
 	}
 
 	private static function finish( $row, array $reply, $attempted ) {

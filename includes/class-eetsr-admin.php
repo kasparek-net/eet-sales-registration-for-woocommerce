@@ -567,7 +567,8 @@ class EETSR_Admin {
 		if ( ! $cert || '' === $pkey || EETSR_Settings::missing() ) {
 			self::back( 'settings', 'test_error', __( 'The certificate or the unit number is missing.', 'eet-sales-registration-for-woocommerce' ) );
 		}
-		$xml = EETSR_Message::build(
+		$uuid = EETSR_Message::uuid();
+		$xml  = EETSR_Message::build(
 			array(
 				'eic'      => $cert['eic'],
 				'unit'     => (int) EETSR_Settings::get( 'unit' ),
@@ -577,13 +578,13 @@ class EETSR_Admin {
 				'amount'   => 1,
 				'first'    => true,
 				'verify'   => true,
-				'uuid'     => EETSR_Message::uuid(),
+				'uuid'     => $uuid,
 				'sent'     => time(),
 			),
 			$cert['cert'],
 			$pkey
 		);
-		$reply = $xml ? EETSR_Client::send( $xml, 15 ) : array( 'result' => 'retry', 'message' => __( 'The message could not be signed.', 'eet-sales-registration-for-woocommerce' ), 'warnings' => array() );
+		$reply = $xml ? EETSR_Client::send( $xml, 15, $uuid ) : array( 'result' => 'retry', 'message' => __( 'The message could not be signed.', 'eet-sales-registration-for-woocommerce' ), 'warnings' => array() );
 		if ( 'verified' === $reply['result'] ) {
 			update_option( 'eetsr_last_test', time(), false );
 			self::back( 'settings', 'test_ok', $reply['warnings'] ? __( 'Warnings:', 'eet-sales-registration-for-woocommerce' ) . ' ' . implode( '; ', $reply['warnings'] ) : '' );

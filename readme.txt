@@ -27,6 +27,8 @@ This plugin sends exactly those orders. You choose the payment methods (and opti
 * **Verification mode** – send orders only as a test before going live; nothing is registered.
 * **Connection check** with one click.
 * **Overview of all sales** with status, confirmation code (POK), filters and CSV export.
+* **EET column in the orders list** and a box in every order.
+* **Setup checklist** that shows what is left before going live.
 * **Certificate expiry warning** 30 days ahead.
 * Private key stored encrypted in the database, never in the uploads folder.
 * Compatible with High-Performance Order Storage (HPOS).
@@ -81,9 +83,10 @@ Only orders in Czech crowns are registered in this version.
 
 == Screenshots ==
 
-1. Overview of registered sales.
-2. Settings with the certificate, payment methods and order status.
-3. EET box in the order.
+1. Overview of registered sales with confirmation codes, filters and CSV export.
+2. Settings: certificate, registration unit, payment and shipping methods, order status.
+3. EET box in the order with the state of the sale and its confirmation code.
+4. EET column in the orders list.
 
 == Changelog ==
 

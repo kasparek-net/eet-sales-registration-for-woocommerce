@@ -235,27 +235,27 @@ msgid "Export CSV"
 msgstr "Export do CSV"
 
 #: includes/class-eetsr-admin.php:338
-#: includes/class-eetsr-admin.php:635
+#: includes/class-eetsr-admin.php:636
 msgid "Date and time"
 msgstr "Datum a čas"
 
 #: includes/class-eetsr-admin.php:339
-#: includes/class-eetsr-admin.php:636
+#: includes/class-eetsr-admin.php:637
 msgid "Order"
 msgstr "Objednávka"
 
 #: includes/class-eetsr-admin.php:340
-#: includes/class-eetsr-admin.php:637
+#: includes/class-eetsr-admin.php:638
 msgid "Receipt number"
 msgstr "Číslo účtenky"
 
 #: includes/class-eetsr-admin.php:341
-#: includes/class-eetsr-admin.php:638
+#: includes/class-eetsr-admin.php:639
 msgid "Amount"
 msgstr "Částka"
 
 #: includes/class-eetsr-admin.php:342
-#: includes/class-eetsr-admin.php:639
+#: includes/class-eetsr-admin.php:640
 msgid "Status"
 msgstr "Stav"
 
@@ -498,37 +498,41 @@ msgstr "Zaevidovat tržbu teď"
 msgid "The certificate or the unit number is missing."
 msgstr "Chybí certifikát nebo číslo jednotky."
 
-#: includes/class-eetsr-admin.php:586
+#: includes/class-eetsr-admin.php:587
 msgid "The message could not be signed."
 msgstr "Zprávu se nepodařilo podepsat."
 
-#: includes/class-eetsr-admin.php:589
+#: includes/class-eetsr-admin.php:590
 msgid "Warnings:"
 msgstr "Varování:"
 
-#: includes/class-eetsr-admin.php:613
+#: includes/class-eetsr-admin.php:614
 msgid "This order cannot be registered."
 msgstr "Tuto objednávku nejde zaevidovat."
 
-#: includes/class-eetsr-admin.php:640
+#: includes/class-eetsr-admin.php:641
 msgid "Confirmation code"
 msgstr "Potvrzovací kód"
 
-#: includes/class-eetsr-admin.php:641
+#: includes/class-eetsr-admin.php:642
 msgid "Note"
 msgstr "Poznámka"
 
 #. translators: %s: technical reason.
-#: includes/class-eetsr-client.php:62
+#: includes/class-eetsr-client.php:63
 #, php-format
 msgid "The tax authority did not answer (%s)."
 msgstr "Finanční správa neodpověděla (%s)."
 
 #. translators: %d: HTTP status code.
-#: includes/class-eetsr-client.php:69
+#: includes/class-eetsr-client.php:70
 #, php-format
 msgid "Unexpected reply from the tax authority (HTTP %d)."
 msgstr "Nečekaná odpověď Finanční správy (HTTP %d)."
+
+#: includes/class-eetsr-client.php:75
+msgid "The reply of the tax authority belongs to a different message. The sale will be sent again."
+msgstr "Odpověď Finanční správy patří k jiné zprávě. Tržba se odešle znovu."
 
 #: includes/class-eetsr-registrar.php:52
 msgid "The payment method is not among those selected for registration."
@@ -554,56 +558,56 @@ msgstr "Certifikát chybí nebo nejde přečíst. Nahrajte ho v nastavení znovu
 msgid "The registration unit number is missing in the settings."
 msgstr "V nastavení chybí číslo evidenční jednotky."
 
-#: includes/class-eetsr-registrar.php:203
+#: includes/class-eetsr-registrar.php:204
 msgid "The message could not be signed with the stored certificate."
 msgstr "Zprávu se uloženým certifikátem nepodařilo podepsat."
 
 #. translators: 1: amount, 2: confirmation code.
-#: includes/class-eetsr-registrar.php:227
+#: includes/class-eetsr-registrar.php:228
 #, php-format
 msgid "EET: sale of %1$s registered, confirmation code %2$s."
 msgstr "EET: tržba %1$s zaevidována, potvrzovací kód %2$s."
 
 #. translators: %s: amount.
-#: includes/class-eetsr-registrar.php:233
+#: includes/class-eetsr-registrar.php:234
 #, php-format
 msgid "EET verification mode: the message for %s was accepted. Nothing was registered."
 msgstr "EET, ověřovací režim: zpráva na %s byla přijata. Nic se nezaevidovalo."
 
 #. translators: 1: error code, 2: error text from the tax authority.
-#: includes/class-eetsr-registrar.php:238
+#: includes/class-eetsr-registrar.php:239
 #, php-format
 msgid "EET: the tax authority rejected the sale (error %1$d: %2$s). It is not registered."
 msgstr "EET: Finanční správa tržbu odmítla (chyba %1$d: %2$s). Tržba není zaevidována."
 
 #. translators: %s: reason.
-#: includes/class-eetsr-registrar.php:248
+#: includes/class-eetsr-registrar.php:249
 #, php-format
 msgid "EET: the sale could not be sent yet (%s). The plugin will keep trying."
 msgstr "EET: tržbu se zatím nepodařilo odeslat (%s). Plugin to bude zkoušet dál."
 
 #. translators: %s: list of missing settings.
-#: includes/class-eetsr-registrar.php:296
+#: includes/class-eetsr-registrar.php:297
 #, php-format
 msgid "Sales cannot be sent: %s is missing in the settings."
 msgstr "Tržby nejde odesílat: v nastavení chybí %s."
 
-#: includes/class-eetsr-registrar.php:300
+#: includes/class-eetsr-registrar.php:301
 msgid "The certificate has expired. Download a new one in MOJE daně and upload it."
 msgstr "Certifikátu skončila platnost. Stáhněte si na portálu MOJE daně nový a nahrajte ho."
 
 #. translators: %s: date.
-#: includes/class-eetsr-registrar.php:303
+#: includes/class-eetsr-registrar.php:304
 #, php-format
 msgid "The certificate expires on %s. Download a new one in MOJE daně and upload it in time."
 msgstr "Certifikát platí jen do %s. Stáhněte si na portálu MOJE daně nový a včas ho nahrajte."
 
-#: includes/class-eetsr-registrar.php:306
+#: includes/class-eetsr-registrar.php:307
 msgid "The stored certificate cannot be decrypted (the security keys of the site have changed). Upload it again."
 msgstr "Uložený certifikát nejde rozšifrovat (změnily se bezpečnostní klíče webu). Nahrajte ho znovu."
 
 #. translators: 1: number of sales, 2: date and time of the oldest one.
-#: includes/class-eetsr-registrar.php:312
+#: includes/class-eetsr-registrar.php:313
 #, php-format
 msgid "%1$d sale has not reached the tax authority (since %2$s). The law allows 48 hours."
 msgid_plural "%1$d sales have not reached the tax authority (the oldest since %2$s). The law allows 48 hours."
@@ -611,18 +615,18 @@ msgstr[0] "%1$d tržba nedorazila Finanční správě (od %2$s). Zákon dává 4
 msgstr[1] "%1$d tržby nedorazily Finanční správě (nejstarší od %2$s). Zákon dává 48 hodin."
 msgstr[2] "%1$d tržeb nedorazilo Finanční správě (nejstarší od %2$s). Zákon dává 48 hodin."
 
-#: includes/class-eetsr-registrar.php:326
+#: includes/class-eetsr-registrar.php:327
 msgid "The EET plugin in your shop needs attention:"
 msgstr "Plugin pro EET ve vašem obchodě potřebuje pozornost:"
 
 #. translators: %s: site name.
-#: includes/class-eetsr-registrar.php:328
+#: includes/class-eetsr-registrar.php:329
 #, php-format
 msgid "[%s] EET: sales registration needs attention"
 msgstr "[%s] EET: evidence tržeb potřebuje pozornost"
 
 #. translators: %s: confirmation code.
-#: includes/class-eetsr-registrar.php:342
+#: includes/class-eetsr-registrar.php:343
 #, php-format
 msgid "Sale registered in EET, confirmation code: %s"
 msgstr "Tržba zaevidována v EET, potvrzovací kód: %s"

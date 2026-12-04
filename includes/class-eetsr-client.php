@@ -31,10 +31,11 @@ class EETSR_Client {
 	/**
 	 * @param string $xml     Signed SOAP envelope.
 	 * @param int    $timeout Response limit in seconds.
+	 * @param string $uuid    Id of the sent message; a reply that names another message is not trusted.
 	 * @return array Keys: result ('confirmed', 'verified', 'rejected' or 'retry'), pok, code, message,
 	 *               warnings, test, trace.
 	 */
-	public static function send( $xml, $timeout ) {
+	public static function send( $xml, $timeout, $uuid = '' ) {
 		$response = wp_remote_post(
 			self::endpoint(),
 			array(
@@ -67,6 +68,11 @@ class EETSR_Client {
 		if ( ! $reply ) {
 			/* translators: %d: HTTP status code. */
 			$out['message'] = sprintf( __( 'Unexpected reply from the tax authority (HTTP %d).', 'eet-sales-registration-for-woocommerce' ), (int) wp_remote_retrieve_response_code( $response ) );
+			return $out;
+		}
+
+		if ( '' !== $uuid && '' !== $reply['uuid'] && 0 !== strcasecmp( $uuid, $reply['uuid'] ) ) {
+			$out['message'] = __( 'The reply of the tax authority belongs to a different message. The sale will be sent again.', 'eet-sales-registration-for-woocommerce' );
 			return $out;
 		}
 

@@ -150,6 +150,7 @@ T = {
 "Setup: %1$d of %2$d done": "Nastavení: hotovo %1$d z %2$d",
 "done": "hotovo",
 "to do": "zbývá",
+"The reply of the tax authority belongs to a different message. The sale will be sent again.": "Odpověď Finanční správy patří k jiné zprávě. Tržba se odešle znovu.",
 }
 PLURAL = {
 "%1$d sale has not reached the tax authority (since %2$s). The law allows 48 hours.": [
