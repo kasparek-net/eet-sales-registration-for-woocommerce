@@ -1,0 +1,599 @@
+# Copyright (C) 2026 Jakub Kašpárek
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: EET 2.0 Sales Registration for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/eet-sales-registration-for-woocommerce\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-04T08:42:06+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: eet-sales-registration-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+#: eet-sales-registration-for-woocommerce.php
+msgid "EET 2.0 Sales Registration for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: eet-sales-registration-for-woocommerce.php
+msgid "https://wp.kasparek.app/"
+msgstr ""
+
+#. Description of the plugin
+#: eet-sales-registration-for-woocommerce.php
+msgid "Registers WooCommerce sales paid in person (cash or card on pickup, own delivery) with the Czech tax authority under EET 2.0. Automatic sending, retries within the 48-hour limit, refunds as negative sales, verification mode."
+msgstr ""
+
+#. Author of the plugin
+#: eet-sales-registration-for-woocommerce.php
+msgid "Jakub Kašpárek"
+msgstr ""
+
+#. Author URI of the plugin
+#: eet-sales-registration-for-woocommerce.php
+msgid "https://github.com/kasparek-net"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:32
+#: includes/class-eetsr-admin.php:147
+#: includes/class-eetsr-admin.php:424
+msgid "Settings"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:37
+#: includes/class-eetsr-admin.php:400
+msgid "EET 2.0"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:50
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:63
+msgid "Registered"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:64
+msgid "Waiting to be sent"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:65
+msgid "Not registered"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:66
+msgid "Verification only"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:81
+msgid "playground, not valid"
+msgstr ""
+
+#. translators: 1: error code, 2: error text.
+#: includes/class-eetsr-admin.php:84
+#, php-format
+msgid "Error %1$d: %2$s"
+msgstr ""
+
+#. translators: 1: warning code, 2: warning text.
+#: includes/class-eetsr-admin.php:91
+#, php-format
+msgid "Warning %1$d: %2$s"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:109
+msgid "Settings saved."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:110
+msgid "Settings saved and the certificate was stored."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:111
+msgid "The certificate was removed."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:112
+msgid "Settings saved, but the certificate was not stored:"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:113
+msgid "Connection works: the tax authority accepted a verification message signed with your certificate. Nothing was registered."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:114
+msgid "The verification message failed:"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:115
+msgid "The sale was sent and accepted."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:116
+msgid "The sale was not accepted:"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:131
+msgid "Open the overview"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:143
+msgid "EET 2.0 – sales registration"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:146
+msgid "Overview"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:158
+msgid "Off"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:159
+msgid "Verification mode"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:160
+msgid "Live"
+msgstr ""
+
+#. translators: %s: current mode.
+#: includes/class-eetsr-admin.php:201
+#, php-format
+msgid "Mode: %s."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:203
+msgid "Nothing is sent to the tax authority."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:205
+msgid "Messages are sent only to check that everything works; no sale is registered."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:208
+msgid "Developer playground is in use – confirmation codes are not valid."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:210
+msgid "Change in settings"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:213
+msgid "All"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:232
+msgid "From"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:233
+msgid "To"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:234
+msgid "Number or confirmation code"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:235
+msgid "Filter"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:236
+msgid "Export CSV"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:241
+#: includes/class-eetsr-admin.php:536
+msgid "Date and time"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:242
+#: includes/class-eetsr-admin.php:537
+msgid "Order"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:243
+#: includes/class-eetsr-admin.php:538
+msgid "Receipt number"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:244
+#: includes/class-eetsr-admin.php:539
+msgid "Amount"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:245
+#: includes/class-eetsr-admin.php:540
+msgid "Status"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:246
+msgid "Confirmation code / reason"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:253
+msgid "No sales yet. They appear here as soon as an order paid by a selected payment method reaches the chosen status."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:259
+msgid "refund"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:266
+#: includes/class-eetsr-admin.php:417
+msgid "Send again"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:293
+msgid "What is registered"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:294
+msgid "From 1 January 2027 the Czech tax authority must be told about every payment taken in person – cash always, and card or QR payments made face to face or in your shop. Payments made remotely are not registered: online card payments through a payment gateway, bank transfers, and cash on delivery collected by a postal service and transferred to your account."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:295
+msgid "So an e-shop typically registers orders that customers pay when they pick them up, or pay to your own driver. Choose those payment methods below. If you are not sure whether a payment falls under registration, ask your accountant – the plugin sends what you tell it to."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:296
+msgid "Before you start"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:297
+msgid "In the MOJE daně portal (tax information box, DIS+) report your registration units – the e-shop and the shop or pick-up point where you take payments. Each unit gets a number."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:298
+msgid "In the same portal create a cash-register certificate and download the .p12 file together with its password."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:299
+msgid "Upload the file here, fill in the unit number and choose the payment methods."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:300
+msgid "Press “Send a verification message”, or switch on the verification mode for a few days. When it works, switch to Live."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:308
+msgid "Mode"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:310
+msgid "Off – nothing is sent."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:311
+msgid "Verification mode – orders are sent only as a test. The tax authority checks them and registers nothing."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:312
+msgid "Live – sales are registered."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:318
+msgid "Certificate"
+msgstr ""
+
+#. translators: %s: date.
+#: includes/class-eetsr-admin.php:322
+#, php-format
+msgid "valid until %s"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:323
+msgid "Remove the certificate? Sales cannot be sent without it."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:323
+msgid "Remove"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:324
+msgid "To replace it, upload a new file:"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:326
+msgid "File (.p12)"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:327
+msgid "Password of the file"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:328
+msgid "The password is used once to open the file and is not saved. The private key is stored encrypted in the database."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:331
+msgid "Registration unit number"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:333
+msgid "The number of the unit where the payment is taken (for example your pick-up point), as shown in MOJE daně."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:335
+msgid "Cash register name"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:337
+msgid "Your own label for this e-shop as a cash register, up to 20 characters without diacritics."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:339
+msgid "Payment methods to register"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:346
+msgid "disabled"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:349
+msgid "Tick only methods where the customer pays you in person. Do not tick online card payments or bank transfers."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:351
+msgid "Only with these shipping methods"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:360
+msgid "Leave everything unticked to register the chosen payment methods with any shipping. Tick for example Local pickup when cash on delivery sent by a carrier should not be registered."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:362
+msgid "Register when the order becomes"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:367
+msgid "Never automatically – only with the button in the order"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:368
+msgid "Pick the status you set at the moment the customer pays you. The sale is sent right then, with that date and time."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:370
+msgid "Refunds"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:370
+msgid "When a registered order is refunded, send the refund as a negative sale."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:372
+msgid "Confirmation code for the customer"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:372
+msgid "Show the confirmation code in order e-mails and in the customer account."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:372
+msgid "Not required by law – EET 2.0 has no receipt duty."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:374
+msgid "E-mail for warnings"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:374
+msgid "Once a day, only when something is wrong: a sale that has not been delivered, or a certificate about to expire."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:376
+msgid "Wait for the reply"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:376
+msgid "seconds"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:376
+msgid "If the tax authority does not answer in time, the order is saved normally and the sale is sent again in a few minutes."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:379
+msgid "Save settings"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:382
+msgid "Check the connection"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:383
+msgid "Sends a verification message for 1 Kč signed with your certificate. The tax authority checks it and registers nothing."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:385
+msgid "Send a verification message"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:387
+msgid "Upload the certificate and fill in the unit number first."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:413
+msgid "Refund"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:413
+msgid "Sale"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:424
+msgid "Registration is switched off."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:432
+msgid "This order will be registered automatically when it reaches the chosen status."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:432
+msgid "Not registered automatically:"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:434
+msgid "Register the whole order total as a sale taken right now?"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:434
+msgid "Register the sale now"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:470
+msgid "The certificate or the unit number is missing."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:488
+msgid "The message could not be signed."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:490
+msgid "Warnings:"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:514
+msgid "This order cannot be registered."
+msgstr ""
+
+#: includes/class-eetsr-admin.php:541
+msgid "Confirmation code"
+msgstr ""
+
+#: includes/class-eetsr-admin.php:542
+msgid "Note"
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/class-eetsr-client.php:68
+#, php-format
+msgid "Unexpected reply from the tax authority (HTTP %d)."
+msgstr ""
+
+#: includes/class-eetsr-registrar.php:52
+msgid "The payment method is not among those selected for registration."
+msgstr ""
+
+#: includes/class-eetsr-registrar.php:60
+msgid "The shipping method is not among those selected for registration."
+msgstr ""
+
+#: includes/class-eetsr-registrar.php:69
+msgid "Only orders in Czech crowns can be registered."
+msgstr ""
+
+#: includes/class-eetsr-registrar.php:72
+msgid "The order total is zero."
+msgstr ""
+
+#: includes/class-eetsr-registrar.php:181
+msgid "The certificate is missing or cannot be read. Upload it again in the settings."
+msgstr ""
+
+#: includes/class-eetsr-registrar.php:182
+msgid "The registration unit number is missing in the settings."
+msgstr ""
+
+#: includes/class-eetsr-registrar.php:203
+msgid "The message could not be signed with the stored certificate."
+msgstr ""
+
+#. translators: 1: amount, 2: confirmation code.
+#: includes/class-eetsr-registrar.php:227
+#, php-format
+msgid "EET: sale of %1$s registered, confirmation code %2$s."
+msgstr ""
+
+#. translators: %s: amount.
+#: includes/class-eetsr-registrar.php:233
+#, php-format
+msgid "EET verification mode: the message for %s was accepted. Nothing was registered."
+msgstr ""
+
+#. translators: 1: error code, 2: error text from the tax authority.
+#: includes/class-eetsr-registrar.php:238
+#, php-format
+msgid "EET: the tax authority rejected the sale (error %1$d: %2$s). It is not registered."
+msgstr ""
+
+#. translators: %s: reason.
+#: includes/class-eetsr-registrar.php:248
+#, php-format
+msgid "EET: the sale could not be sent yet (%s). The plugin will keep trying."
+msgstr ""
+
+#. translators: %s: list of missing settings.
+#: includes/class-eetsr-registrar.php:296
+#, php-format
+msgid "Sales cannot be sent: %s is missing in the settings."
+msgstr ""
+
+#: includes/class-eetsr-registrar.php:300
+msgid "The certificate has expired. Download a new one in MOJE daně and upload it."
+msgstr ""
+
+#. translators: %s: date.
+#: includes/class-eetsr-registrar.php:303
+#, php-format
+msgid "The certificate expires on %s. Download a new one in MOJE daně and upload it in time."
+msgstr ""
+
+#: includes/class-eetsr-registrar.php:306
+msgid "The stored certificate cannot be decrypted (the security keys of the site have changed). Upload it again."
+msgstr ""
+
+#. translators: 1: number of sales, 2: date and time of the oldest one.
+#: includes/class-eetsr-registrar.php:312
+#, php-format
+msgid "%1$d sale has not reached the tax authority (since %2$s). The law allows 48 hours."
+msgid_plural "%1$d sales have not reached the tax authority (the oldest since %2$s). The law allows 48 hours."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-eetsr-registrar.php:326
+msgid "The EET plugin in your shop needs attention:"
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/class-eetsr-registrar.php:328
+#, php-format
+msgid "[%s] EET: sales registration needs attention"
+msgstr ""
+
+#. translators: %s: confirmation code.
+#: includes/class-eetsr-registrar.php:342
+#, php-format
+msgid "Sale registered in EET, confirmation code: %s"
+msgstr ""
+
+#: includes/class-eetsr-settings.php:74
+msgid "the certificate"
+msgstr ""
+
+#: includes/class-eetsr-settings.php:77
+msgid "the registration unit number"
+msgstr ""
+
+#: includes/class-eetsr-settings.php:93
+msgid "The password does not match the certificate file."
+msgstr ""
+
+#: includes/class-eetsr-settings.php:96
+msgid "This file is not a certificate the plugin can read. Upload the .p12 file downloaded from MOJE daně."
+msgstr ""
+
+#: includes/class-eetsr-settings.php:101
+msgid "The certificate does not contain a taxpayer number (EIČ). It does not look like a cash-register certificate for EET."
+msgstr ""
+
+#: includes/class-eetsr-settings.php:105
+msgid "The server cannot encrypt the private key (OpenSSL with AES-256-GCM is required)."
+msgstr ""
